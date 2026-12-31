@@ -1,0 +1,30 @@
+name: Profile widgets
+on:
+  schedule:
+    - cron: '27 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'assets/fonts/**'
+      - '.github/workflows/widgets.yml'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install fonttools
+      - run: python3 scripts/widgets.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git add -- '*.svg'
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh profile widgets'
+          git push

@@ -1,6 +1,6 @@
 ![Aki / LZVRPR / iamthelaughingsun](./cover.png)
 
-[English](./README.md) · **Русский**　 /　 **Открыт для найма**　 /　 ![Profile views](https://komarev.com/ghpvc/?username=iamthelaughingsun&style=flat-square&color=ff1749&label=views)
+[English](./README.md) · **Русский**　 /　 **Открыт для найма**　 /　 ![Profile views](https://komarev.com/ghpvc/?username=iamthelaughingsun&style=flat-square&color=ff5347&label=views)
 
 [Telegram](https://t.me/lzvrpr) · [Discord](https://discord.com/users/662613337288212496) `iamthelaughingsun` · [lzvrpr@gmail.com](mailto:lzvrpr@gmail.com)
 
@@ -12,19 +12,27 @@
 
 Вайбкодинг люблю. Пишу свои скиллы для агентов и автоматизирую разработку. Если не могу объяснить, что делает сгенерированный код, в прод ему рано. Мне важно, как система устроена, насколько быстро работает и как выглядит.
 
-> Запрограммировать можно что угодно. Придумать — не всегда.
+![Цитата](./quote.ru.svg)
 
 ## Стек
 
-- **Web** · Nuxt, Vue, React, Next.js, TypeScript, Tailwind CSS, GSAP, Three.js
-- **Backend** · Go, Gin, GORM, Python, FastAPI, Django, Rust, Tokio, Node.js
-- **Mobile** · Flutter, Dart, Kotlin, Swift
-- **Data** · PostgreSQL, Redis, MongoDB, ClickHouse
-- **Infra** · Linux, Docker, Caddy, Traefik, GitHub Actions, Coolify
-- **AI** · LLM agents, MCP, RAG, embeddings, vector databases, Ollama
-- **Tools** · Git, Postman, Figma, Obsidian
+![Стек технологий](./stack.ru.svg)
 
 Ещё пишу Telegram-ботов, парсеры и автоматизацию. Работаю с WebSocket и gRPC.
+
+## GitHub
+
+![Статистика GitHub](./stats.ru.svg)
+
+![Серии коммитов](./streak.ru.svg)
+
+![Календарь вклада](./contributions.ru.svg)
+
+![Вклад в 3D](./contributions-3d.ru.svg)
+
+![Топ языков](./langs.ru.svg)
+
+![Топ репозиториев](./repos.ru.svg)
 
 ## Проекты
 
@@ -35,7 +43,3 @@
 В наушниках брейккор. Играю в MLBB, недавно начал в Доту. Любимая манга: «Спокойной ночи, Пунпун», «Токийский гуль» и «Человек-бензопила».
 
 Ник `iamthelaughingsun` появился из эскиза татуировки: солнце с улыбкой во всё лицо и глазами черепа. Теперь оно в шапке.
-
-## Активность на GitHub
-
-![GitHub contributions](./activity.svg)
