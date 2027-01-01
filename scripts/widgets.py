@@ -165,8 +165,11 @@ def calendar(user: dict) -> dict:
                 longest, longest_end = cur, d["date"]
         else:
             cur = 0
+    tail = list(reversed(days))
+    if tail and tail[0]["contributionCount"] == 0:
+        tail = tail[1:]  # today is still in progress, don't break the streak on it
     current = 0
-    for d in reversed(days):
+    for d in tail:
         if d["contributionCount"] > 0:
             current += 1
         else:
@@ -181,7 +184,7 @@ def calendar(user: dict) -> dict:
         "current": current,
         "longest": longest,
         "longest_end": longest_end,
-        "current_start": days[-current]["date"] if current else None,
+        "current_start": tail[current - 1]["date"] if current else None,
         "weekly": [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks],
     }
 

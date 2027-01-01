@@ -15,12 +15,38 @@ UNICODES = list(range(0x20, 0x7F)) + list(range(0xA0, 0x100)) + list(range(0x400
 ]
 
 TARGETS = {
-    "Raleway": {"weights": [700, 800], "axes": {"wght": None}},
-    "Inter": {"weights": [400, 500, 600], "axes": {"opsz": 16, "wght": None}},
+    "Raleway": {"weights": [700, 800], "axes": {"wght": None}, "features": ["lnum"]},
+    "Inter": {"weights": [400, 500, 600], "axes": {"opsz": 16, "wght": None}, "features": ["tnum"]},
 }
 
 
-def build(src_name: str, out_name: str, axes: dict) -> None:
+def feature_map(font: TTFont, tags: list[str]) -> dict[str, str]:
+    """Collect GSUB single-substitution maps for the given features."""
+    gsub = font["GSUB"].table
+    lookups: set[int] = set()
+    for fr in gsub.FeatureList.FeatureRecord:
+        if fr.FeatureTag in tags:
+            lookups.update(fr.Feature.LookupListIndex)
+    mapping: dict[str, str] = {}
+    for idx in sorted(lookups):
+        for st in gsub.LookupList.Lookup[idx].SubTable:
+            if hasattr(st, "mapping"):
+                mapping.update(st.mapping)
+    return mapping
+
+
+def bake_features(font: TTFont, tags: list[str]) -> None:
+    """Make lining/tabular figures the default by pointing cmap at the feature glyphs."""
+    mapping = feature_map(font, tags)
+    for table in font["cmap"].tables:
+        if not table.isUnicode():
+            continue
+        for cp, name in list(table.cmap.items()):
+            if name in mapping:
+                table.cmap[cp] = mapping[name]
+
+
+def build(src_name: str, out_name: str, axes: dict, features: list[str]) -> None:
     font = TTFont(FONT_DIR / src_name)
     font = instantiateVariableFont(font, axes, inplace=True)
     opts = subset.Options()
@@ -31,6 +57,7 @@ def build(src_name: str, out_name: str, axes: dict) -> None:
     sub = subset.Subsetter(options=opts)
     sub.populate(unicodes=UNICODES)
     sub.subset(font)
+    bake_features(font, features)
     tmp = FONT_DIR / out_name
     font.save(tmp)
     print(f"{out_name}: {tmp.stat().st_size // 1024} KiB")
@@ -40,7 +67,7 @@ def main() -> None:
     for family, spec in TARGETS.items():
         for w in spec["weights"]:
             axes = {k: (w if v is None else v) for k, v in spec["axes"].items()}
-            build(f"{family}.ttf", f"{family}-{w}.ttf", axes)
+            build(f"{family}.ttf", f"{family}-{w}.ttf", axes, spec["features"])
     for name in ("Raleway.ttf", "Inter.ttf"):
         p = FONT_DIR / name
         if p.exists() and "--keep-variable" not in sys.argv:
